@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xolmurodov Zokir Botirovich | Yurist</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #0f2a4a;
+            --accent: #c9a227;
+            --line: #e5e7eb;
+            --shadow: 0 10px 30px rgba(15, 42, 74, 0.12);
+        }
+        body.qorongu {
+            --bg: #0b1220;
+            --card: #131c2e;
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+            --primary: #e5c34d;
+            --accent: #e5c34d;
+            --line: #223049;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        /* Yuqoridagi progress chiziq */
+        #progress {
+            position: fixed; top: 0; left: 0; height: 4px; width: 0;
+            background: linear-gradient(90deg, var(--accent), #f5d76e);
+            z-index: 2000;
+        }
+
+        /* Navigatsiya */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 6%;
+            background: rgba(15, 42, 74, 0.9);
+            backdrop-filter: blur(8px);
+        }
+        .logo { color: white; font-weight: bold; font-size: 20px; letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+        .menu { display: flex; gap: 8px; list-style: none; align-items: center; }
+        .menu a {
+            color: #dbe4f0; text-decoration: none; padding: 8px 14px;
+            border-radius: 20px; font-size: 15px; transition: 0.3s;
+        }
+        .menu a:hover, .menu a.faol { background: var(--accent); color: #0f2a4a; }
+        .tugma-kichik {
+            background: transparent; border: 2px solid var(--accent); color: white;
+            width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px;
+        }
+        #burger { display: none; background: none; border: none; color: white; font-size: 28px; cursor: pointer; }
+
+        /* Bosh qism */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 100px 20px 60px; color: white;
+            background: linear-gradient(135deg, #0a1a30, #14407a, #0f2a4a);
+            background-size: 200% 200%;
+            animation: fon 12s ease infinite;
+            position: relative; overflow: hidden;
+        }
+        @keyframes fon {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hero::before, .hero::after {
+            content: ""; position: absolute; border-radius: 50%;
+            background: rgba(201, 162, 39, 0.12);
+        }
+        .hero::before { width: 400px; height: 400px; top: -100px; right: -100px; }
+        .hero::after { width: 300px; height: 300px; bottom: -80px; left: -80px; }
+        .avatar {
+            width: 150px; height: 150px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #f5d76e);
+            color: #0f2a4a; font-size: 56px; font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+            border: 5px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 8px rgba(201, 162, 39, 0.25);
+            margin-bottom: 25px; position: relative; z-index: 1;
+            animation: suzish 4s ease-in-out infinite;
+        }
+        @keyframes suzish {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .hero h1 { font-size: clamp(28px, 5vw, 52px); position: relative; z-index: 1; }
+        .yozuv { font-size: clamp(18px, 3vw, 26px); margin-top: 12px; min-height: 40px; color: #f5d76e; position: relative; z-index: 1; }
+        .kursor { animation: miltillash 0.8s infinite; }
+        @keyframes miltillash { 50% { opacity: 0; } }
+        #salom { margin-top: 10px; opacity: 0.85; position: relative; z-index: 1; }
+        .hero-tugmalar { margin-top: 30px; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1; }
+        .btn {
+            padding: 13px 28px; border-radius: 30px; text-decoration: none; font-weight: bold;
+            border: 2px solid var(--accent); transition: 0.3s; cursor: pointer; font-size: 16px;
+        }
+        .btn-asosiy { background: var(--accent); color: #0f2a4a; }
+        .btn-asosiy:hover { background: transparent; color: var(--accent); }
+        .btn-bosh { background: transparent; color: white; }
+        .btn-bosh:hover { background: var(--accent); color: #0f2a4a; }
+
+        /* Bo'limlar */
+        section.blok { max-width: 1050px; margin: 0 auto; padding: 80px 20px 20px; scroll-margin-top: 70px; padding-top: 50px; }
+        .sarlavha { text-align: center; margin-bottom: 45px; }
+        .sarlavha h2 { font-size: 34px; color: var(--primary); }
+        .sarlavha div { width: 70px; height: 4px; background: var(--accent); margin: 12px auto 0; border-radius: 4px; }
+
+        .kartalar { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .karta {
+            background: var(--card); border-radius: 18px; padding: 30px;
+            box-shadow: var(--shadow); border-top: 4px solid var(--accent);
+            transition: transform 0.3s;
+        }
+        .karta:hover { transform: translateY(-8px); }
+        .karta .belgi { font-size: 40px; margin-bottom: 10px; }
+        .karta h3 { color: var(--primary); margin-bottom: 8px; }
+        .karta p { color: var(--muted); }
+
+        .malumot-qatori {
+            display: flex; justify-content: space-between; gap: 15px;
+            padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 17px;
+        }
+        .malumot-qatori:last-child { border-bottom: none; }
+        .malumot-qatori b { color: var(--primary); }
+        .malumot-qatori span { text-align: right; }
+
+        /* Vaqt chizig'i */
+        .chiziq { position: relative; max-width: 700px; margin: 0 auto; padding-left: 35px; }
+        .chiziq::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+        .voqea { position: relative; background: var(--card); padding: 22px 25px; border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 25px; }
+        .voqea::before {
+            content: ""; position: absolute; left: -33px; top: 28px;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: var(--accent); border: 3px solid var(--bg);
+        }
+        .voqea h3 { color: var(--primary); }
+        .voqea p { color: var(--muted); }
+
+        /* Aloqa */
+        .aloqa-qutisi { text-align: center; background: var(--card); border-radius: 20px; padding: 40px 25px; box-shadow: var(--shadow); max-width: 600px; margin: 0 auto; }
+        #xabar { margin-top: 12px; min-height: 24px; color: #16a34a; font-weight: bold; }
+
+        footer { text-align: center; padding: 40px 20px; margin-top: 60px; background: #0f2a4a; color: #cbd5e1; }
+
+        /* Tepaga qaytish */
+        #tepaga {
+            position: fixed; bottom: 25px; right: 25px; width: 50px; height: 50px;
+            border-radius: 50%; border: none; background: var(--accent); color: #0f2a4a;
+            font-size: 22px; cursor: pointer; box-shadow: var(--shadow);
+            opacity: 0; pointer-events: none; transition: 0.3s; z-index: 1500;
+        }
+        #tepaga.korin { opacity: 1; pointer-events: auto; }
+
+        /* Sekin paydo bo'lish animatsiyasi */
+        .yashirin { opacity: 0; transform: translateY(40px); transition: 0.8s; }
+        .yashirin.korindi { opacity: 1; transform: translateY(0); }
+
+        /* Telefon uchun */
+        @media (max-width: 760px) {
+            #burger { display: block; }
+            .menu {
+                display: none; position: absolute; top: 100%; left: 0; width: 100%;
+                flex-direction: column; background: rgba(15, 42, 74, 0.97); padding: 15px 0;
+            }
+            .menu.ochiq { display: flex; }
+            .malumot-qatori { flex-direction: column; gap: 2px; }
+            .malumot-qatori span { text-align: left; }
+        }
+        .tg-havola {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0 0;
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .tg-havola:hover { color: #229ED9; transform: scale(1.05); }
+        .tg-yozuv { margin: 2px 0 20px; color: var(--muted); font-size: 16px; }
+
+        /* "Men haqimda" bo'limini ixchamlashtirish */
+        #haqida .sarlavha { margin-bottom: 25px; }
+        #haqida .karta { padding: 18px 22px; }
+        #haqida .karta .belgi { font-size: 28px; margin-bottom: 4px; }
+        #haqida .karta h3 { font-size: 18px; }
+        #haqida .karta p { font-size: 15px; }
+        #haqida .malumot-qatori { padding: 8px 0; font-size: 16px; }
+
+        /* Aylanuvchi kartalar */
+        .flip { perspective: 1000px; height: 300px; cursor: pointer; outline: none; }
+        .flip-ichki {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.7s; transform-style: preserve-3d;
+        }
+        .flip.ochiq .flip-ichki { transform: rotateY(180deg); }
+        .old, .orqa {
+            position: absolute; inset: 0; padding: 25px; border-radius: 18px;
+            box-shadow: var(--shadow); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        }
+        .old { background: var(--card); border-top: 4px solid var(--accent); }
+        .old .belgi { font-size: 40px; margin-bottom: 8px; }
+        .old h3 { color: var(--primary); margin-bottom: 8px; }
+        .old p { color: var(--muted); }
+        .orqa {
+            background: linear-gradient(135deg, #0f2a4a, #14407a);
+            color: white; transform: rotateY(180deg); overflow-y: auto;
+        }
+        .orqa h3 { color: #f5d76e; margin-bottom: 12px; }
+        .bos { position: absolute; bottom: 15px; right: 22px; font-size: 14px; font-weight: bold; color: var(--accent); }
+        .orqa-matn { font-size: 18px; line-height: 1.6; }
+        .ig-havola:hover { color: #d62976; }
+
+        /* Qor kanvasi */
+        #qorCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .avatar {
+    overflow: hidden;
+    padding: 0;
+}
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; /* Yuzingiz kesilib qolmasligi uchun */
+    display: block;
+}
+
+/* Alohida manzil va xarita bo'limi */
+.manzil-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 24px;
+    align-items: stretch;
+}
+.manzil-info {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+.manzil-info h3 {
+    color: var(--primary);
+    font-size: 24px;
+}
+.manzil-info p {
+    color: var(--muted);
+    font-size: 16px;
+}
+.xarita-quti {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--line);
+    min-height: 320px;
+}
+.xarita-quti iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    border: 0;
+    display: block;
+}
+@media (max-width: 760px) {
+    .manzil-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div id="progress"></div>
+
+    <nav>
+        <div class="logo">Z<span>.</span>Xolmurodov</div>
+        <button id="burger">☰</button>
+        <ul class="menu" id="menu">
+            <li><a href="#bosh" class="faol">Bosh sahifa</a></li>
+            <li><a href="#haqida">Men haqimda</a></li>
+            <li><a href="#faoliyat">Faoliyat</a></li>
+            <li><a href="#manzil-bolimi">Manzil</a></li>
+            <li><a href="#aloqa">Aloqa</a></li>
+            <li><button class="tugma-kichik" id="temaTugma" title="Rejimni almashtirish">🌙</button></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="bosh">
+        <div class="avatar"><img src="img/photo_2026-12-31_15-14-57.jpg" alt="Xolmurodov Zokir Botirovich"></div>
+        <h1>Xolmurodov Zokir Botirovich</h1>
+        <div class="yozuv"><span id="yozuv"></span><span class="kursor">|</span></div>
+        <p id="salom"></p>
+        <div class="hero-tugmalar">
+            <a href="#haqida" class="btn btn-asosiy">Men haqimda</a>
+            <a href="#aloqa" class="btn btn-bosh">Bog'lanish</a>
+        </div>
+    </header>
+
+    <section class="blok yashirin" id="haqida">
+        <div class="sarlavha"><h2>Men haqimda</h2><div></div></div>
+        <div class="kartalar">
+            <div class="flip" tabindex="0">
+                <div class="flip-ichki">
+                    <div class="old">
+                        <div class="belgi">⚖️</div>
+                        <h3>Mutaxassis yurist</h3>
+                        <p>Huquqiy bilim va mas'uliyat bilan ish yuritaman.</p>
+                        <span class="bos">Batafsil ↻</span>
+                    </div>
+                    <div class="orqa">
+                        <h3>⚖️ Mutaxassis yurist</h3>
+                        <p class="orqa-matn">5 kurs talabasi, butun umrlik tajriba.</p>
+                        <span class="bos">Orqaga ↻</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip" tabindex="0">
+                <div class="flip-ichki">
+                    <div class="old">
+                        <div class="belgi">🏢</div>
+                        <h3>Fondex MChJ</h3>
+                        <p>Kompaniyada Administrator lavozimida faoliyat yuritaman.</p>
+                        <span class="bos">Batafsil ↻</span>
+                    </div>
+                    <div class="orqa">
+                        <h3>🏢 Fondex MChJ</h3>
+                        <p class="orqa-matn">Shofirkonda ilk bor eng zamonaviylikni olib kirgan va yo'lga qo'ygan biznesmen.</p>
+                        <span class="bos">Orqaga ↻</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip" tabindex="0">
+                <div class="flip-ichki">
+                    <div class="old">
+                        <div class="belgi">🎓</div>
+                        <h3>Huquq fani o'qituvchisi</h3>
+                        <p>O'quvchilarga huquq asoslarini o'rgataman.</p>
+                        <span class="bos">Batafsil ↻</span>
+                    </div>
+                    <div class="orqa">
+                        <h3>🎓 Huquq fani o'qituvchisi</h3>
+                        <p class="orqa-matn">Oliy darajadagi mutaxasis.</p>
+                        <span class="bos">Orqaga ↻</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="karta" style="margin-top:25px;">
+            <div class="malumot-qatori"><b>F.I.Sh.</b><span>Xolmurodov Zokir Botirovich</span></div>
+            <div class="malumot-qatori"><b>Tug'ilgan sana</b><span>17.06.2004</span></div>
+            <div class="malumot-qatori"><b>Yoshi</b><span id="yosh"></span></div>
+            <div class="malumot-qatori"><b>Mutaxassisligi</b><span>Yurist</span></div>
+            <div class="malumot-qatori"><b>Lavozimi</b><span>Oliy toifali O'qituvchi</span></div>
+        </div>
+    </section>
+
+    <section class="blok yashirin" id="faoliyat">
+        <div class="sarlavha"><h2>Faoliyatim</h2><div></div></div>
+        <div class="chiziq">
+            <div class="voqea">
+                <h3>Fondex MChJ — Administrator</h3>
+                <p>Kompaniya ishlarini tashkil etish va boshqarish.</p>
+            </div>
+            <div class="voqea">
+                <h3>Huquq fani o'qituvchisi</h3>
+                <p>Ta'lim muassasasida huquq fanidan dars berish.</p>
+            </div>
+            <div class="voqea">
+                <h3>Mutaxassis yurist</h3>
+                <p>Huquqiy masalalar bo'yicha mutaxassislik.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="blok yashirin" id="manzil-bolimi">
+    <div class="sarlavha"><h2>Manzil va xarita</h2><div></div></div>
+    <div class="manzil-grid">
+        <div class="manzil-info">
+            <h3>📍 Shofirkon, Buxoro viloyati</h3>
+            <p><b>Yashash hududi:</b> Jo'yrabod MFY</p>
+            <p><b>Qabul vaqti:</b> Oldindan kelishilgan holda</p>
+            
+            <a class="btn btn-asosiy" style="align-self: flex-start; margin-top: 8px;"
+               href="https://maps.app.goo.gl/paCP2KLBupU9gFp76"
+               target="_blank" rel="noopener">Xaritada ochish</a>
+        </div>
+        <div class="xarita-quti">
+            <iframe
+               src="https://maps.google.com/maps?q=Jo'yrabod+MFY,+Shofirkon,+Buxoro+viloyati&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Shofirkon xaritasi">
+            </iframe>
+        </div>
+    </div>
+</section>
+    <section class="blok yashirin" id="aloqa">
+        <div class="sarlavha"><h2>Men bilan bog'lanish</h2><div></div></div>
+        <div class="aloqa-qutisi">
+            <p>Murojaat uchun manzilim:</p>
+
+            <a class="tg-havola" href="https://t.me/Zokir_Botirovich_7850" target="_blank" rel="noopener">
+                <svg class="tg-belgi" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+                    <circle cx="12" cy="12" r="12" fill="#229ED9"/>
+                    <path fill="#ffffff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                </svg>
+                <span id="manzil">Zokir_Botirovich_7850</span>
+            </a>
+            <p class="tg-yozuv">Telegram orqali</p>
+
+            <a class="tg-havola ig-havola" href="https://www.instagram.com/zokir_xolmurodov" target="_blank" rel="noopener">
+                <svg class="tg-belgi" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0" stop-color="#feda75"/>
+                            <stop offset="0.35" stop-color="#fa7e1e"/>
+                            <stop offset="0.65" stop-color="#d62976"/>
+                            <stop offset="1" stop-color="#4f5bd5"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="24" height="24" rx="6" fill="url(#igGrad)"/>
+                    <rect x="6" y="6" width="12" height="12" rx="3.5" fill="none" stroke="#ffffff" stroke-width="1.7"/>
+                    <circle cx="12" cy="12" r="2.9" fill="none" stroke="#ffffff" stroke-width="1.7"/>
+                    <circle cx="15.8" cy="8.2" r="0.9" fill="#ffffff"/>
+                </svg>
+                <span>zokir_xolmurodov</span>
+            </a>
+            <p class="tg-yozuv">Instagram orqali</p>
+
+            <a class="tg-havola tel-havola" href="tel:+998507717850">
+                <svg class="tg-belgi" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+                    <circle cx="12" cy="12" r="12" fill="#25b05a"/>
+                    <path fill="#ffffff" transform="translate(5.05 5.05) scale(0.58)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+                <span>+998 50 771 78 50</span>
+            </a>
+            <p class="tg-yozuv">Qo'ng'iroq qilish uchun bosing</p>
+
+            
+            <button class="btn btn-asosiy" id="nusxaTugma">Nusxa olish</button>
+            <p id="xabar"></p>
+        </div>
+    </section>
+
+    <canvas id="qorCanvas"></canvas>
+
+    <footer>© 2026 Xolmurodov Zokir Botirovich. Barcha huquqlar himoyalangan.</footer>
+
+    <button id="tepaga" title="Tepaga">↑</button>
+
+    <script>
+        // Aylanuvchi kartalar
+        document.querySelectorAll(".flip").forEach(function (karta) {
+            karta.addEventListener("click", function () { karta.classList.toggle("ochiq"); });
+            karta.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    karta.classList.toggle("ochiq");
+                }
+            });
+        });
+
+        // 1. Vaqtga qarab salom
+        var soat = new Date().getHours();
+        var salom = soat < 6 ? "Xayrli tun!" : soat < 12 ? "Xayrli tong!" : soat < 18 ? "Xayrli kun!" : "Xayrli kech!";
+        document.getElementById("salom").textContent = salom + " Saytimga xush kelibsiz.";
+
+        // 2. Yoshni hisoblash
+        var tugilgan = new Date(2004, 5, 17);
+        var hozir = new Date();
+        var yosh = hozir.getFullYear() - tugilgan.getFullYear();
+        if (hozir < new Date(hozir.getFullYear(), 5, 17)) yosh--;
+        var yoshEl = document.getElementById("yosh");
+        var sanoq = 0;
+        var sanoqVaqti = setInterval(function () {
+            sanoq++;
+            yoshEl.textContent = sanoq + " yosh";
+            if (sanoq >= yosh) clearInterval(sanoqVaqti);
+        }, 60);
+
+        // 3. Yozuv effekti
+        var kasblar = ["Mutaxassis yurist",  "Huquq fani o'qituvchisi"];
+        var kasbNomer = 0, harfNomer = 0, ochirish = false;
+        var yozuvEl = document.getElementById("yozuv");
+        function yoz() {
+            var joriy = kasblar[kasbNomer];
+            if (!ochirish) {
+                harfNomer++;
+                yozuvEl.textContent = joriy.substring(0, harfNomer);
+                if (harfNomer === joriy.length) { ochirish = true; return setTimeout(yoz, 1500); }
+            } else {
+                harfNomer--;
+                yozuvEl.textContent = joriy.substring(0, harfNomer);
+                if (harfNomer === 0) { ochirish = false; kasbNomer = (kasbNomer + 1) % kasblar.length; }
+            }
+            setTimeout(yoz, ochirish ? 40 : 90);
+        }
+        yoz();
+
+        // 4. Qorong'u / yorug' rejim
+        var temaTugma = document.getElementById("temaTugma");
+        function temaniQoy(qorongu) {
+            document.body.classList.toggle("qorongu", qorongu);
+            temaTugma.textContent = qorongu ? "☀️" : "🌙";
+        }
+        try { temaniQoy(localStorage.getItem("tema") === "qorongu"); } catch (e) {}
+        temaTugma.addEventListener("click", function () {
+            var qorongu = !document.body.classList.contains("qorongu");
+            temaniQoy(qorongu);
+            try { localStorage.setItem("tema", qorongu ? "qorongu" : "yorug"); } catch (e) {}
+        });
+
+        // 5. Telefon menyusi
+        var menu = document.getElementById("menu");
+        document.getElementById("burger").addEventListener("click", function () { menu.classList.toggle("ochiq"); });
+        menu.querySelectorAll("a").forEach(function (a) {
+            a.addEventListener("click", function () { menu.classList.remove("ochiq"); });
+        });
+
+        // 6. Scroll
+        var tepaga = document.getElementById("tepaga");
+        var havolalar = document.querySelectorAll(".menu a");
+        var bolimlar = document.querySelectorAll("header, section.blok");
+        window.addEventListener("scroll", function () {
+            var yuqori = document.documentElement.scrollTop;
+            var balandlik = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("progress").style.width = (yuqori / balandlik * 100) + "%";
+            tepaga.classList.toggle("korin", yuqori > 400);
+
+            var joriyId = "bosh";
+            bolimlar.forEach(function (b) { if (yuqori >= b.offsetTop - 150) joriyId = b.id; });
+            havolalar.forEach(function (a) { a.classList.toggle("faol", a.getAttribute("href") === "#" + joriyId); });
+        });
+        tepaga.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+        // 7. Sekin paydo bo'lish
+        var kuzatuvchi = new IntersectionObserver(function (royxat) {
+            royxat.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("korindi"); });
+        }, { threshold: 0.15 });
+        document.querySelectorAll(".yashirin").forEach(function (el) { kuzatuvchi.observe(el); });
+
+        // 8. Nusxa olish
+        document.getElementById("nusxaTugma").addEventListener("click", function () {
+            navigator.clipboard.writeText(document.getElementById("manzil").textContent);
+            document.getElementById("xabar").textContent = "Nusxa olindi ✅";
+            setTimeout(function () { document.getElementById("xabar").textContent = ""; }, 2500);
+        });
+
+        // 9. Qor yog'ish effekti (Canvas)
+        (function () {
+            var canvas = document.getElementById("qorCanvas");
+            if (!canvas) return;
+            var ctx = canvas.getContext("2d");
+
+            function olcham() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            olcham();
+            window.addEventListener("resize", olcham);
+
+            var qorlar = [];
+            for (var i = 0; i < 110; i++) {
+                qorlar.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 3.8 + 1.8,
+                    vy: Math.random() * 1.4 + 0.7,
+                    vx: Math.random() * 0.8 - 0.4,
+                    a: Math.random() * Math.PI * 2
+                });
+            }
+
+            function chiz() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                var qorongu = document.body.classList.contains("qorongu");
+                for (var i = 0; i < qorlar.length; i++) {
+                    var q = qorlar[i];
+                    q.a += 0.02;
+                    q.y += q.vy;
+                    q.x += q.vx + Math.sin(q.a) * 0.5;
+
+                    if (q.y > canvas.height + 10) {
+                        q.y = -10;
+                        q.x = Math.random() * canvas.width;
+                    }
+                    if (q.x > canvas.width + 10) q.x = -10;
+                    if (q.x < -10) q.x = canvas.width + 10;
+
+                    ctx.beginPath();
+                    ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2);
+                    ctx.fillStyle = qorongu ? "rgba(255, 255, 255, 0.92)" : "rgba(255, 255, 255, 0.96)";
+                    ctx.shadowColor = qorongu ? "rgba(255, 255, 255, 0.35)" : "rgba(15, 42, 74, 0.35)";
+                    ctx.shadowBlur = 5;
+                    ctx.fill();
+                }
+                requestAnimationFrame(chiz);
+            }
+            chiz();
+        })();
+    </script>
+</body>
+</html>
